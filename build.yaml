@@ -1,0 +1,32 @@
+targets:
+  $default:
+    builders:
+      source_gen|combining_builder:
+        options:
+          build_extensions:
+            '^lib/{{dir}}/{{file}}.dart': 'lib/{{dir}}/generated/{{file}}.g.dart'
+
+      injectable_generator|injectable_builder:
+        generate_for:
+          include:
+            - lib/**_module.dart
+            - lib/**_remote_source.dart
+            - lib/**_local_source.dart
+            - lib/**_repository.dart
+            - lib/**_usecase.dart
+            - lib/shared/core/network/network_util.dart
+            - lib/shared/core/alice/app_alice.dart
+
+      injectable_generator|injectable_config_builder:
+        generate_for:
+          include:
+            # Written next to di.dart as di.config.dart: the config builder in
+            # injectable_generator 2.x ignores custom build_extensions.
+            - lib/shared/core/di/di.dart
+
+      json_serializable:
+        generate_for:
+          include:
+            - lib/**_entity.dart
+        options:
+          explicit_to_json: true
